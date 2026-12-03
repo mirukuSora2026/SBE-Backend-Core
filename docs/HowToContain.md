@@ -43,9 +43,10 @@ SLBE에는 포트 보고용 `ports.report`와 학교 등록 시 사용자 권한
 
 아래 명령은 최초 한 번 실행합니다. `.env`에 `SBE_SERVICE_ID`와 `SBE_SERVICE_TOKEN`이 이미 있으면 3단계로 이동하세요. [기존 계정의 권한 변경·토큰 교체·폐기](bashCollection.md#service-accounts)
 
+SBackEnd와 SLBE를 나란히 둔 상위 폴더에서 아래 명령을 실행합니다.
+
 ```zsh
-cd /Users/drewdrew/SBE/SLBE
-ENV_FILE=./.env
+ENV_FILE=./SLBE/.env
 (
   set -eo pipefail
   umask 077
@@ -64,11 +65,10 @@ SLBE의 `.env`에서 `SBE_API_URL=http://127.0.0.1:8080/api/sbe`, `SERVER_PORT=8
 Docker Desktop과 JDK 25를 준비하고, SLBE의 `.env`에 전용 DB 비밀번호 `SLBE_DB_PASSWORD`를 설정합니다. 기존 볼륨을 사용한다면 처음 생성할 때 사용한 비밀번호를 넣으세요. Spring Boot가 Compose로 **SLBE 전용 PostgreSQL**을 띄우고, Gradle이 Java 앱을 실행합니다.
 
 ```zsh
-cd /Users/drewdrew/SBE/SLBE
-./gradlew bootRun
+(cd ./SLBE && ./gradlew bootRun)
 ```
 
-기존 PostgreSQL을 쓰려면 SLBE 전용 DB를 준비하고 `SPRING_DATASOURCE_URL`(예: `jdbc:postgresql://127.0.0.1:5432/slbe`), `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`를 환경변수로 설정합니다. 위 실행 명령 앞에 `SPRING_DOCKER_COMPOSE_ENABLED=false`를 추가하세요.
+기존 PostgreSQL을 쓰려면 SLBE 전용 DB를 준비하고 `SPRING_DATASOURCE_URL`(예: `jdbc:postgresql://127.0.0.1:5432/slbe`), `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`를 환경변수로 설정합니다. 괄호 안의 `./gradlew bootRun` 앞에 `SPRING_DOCKER_COMPOSE_ENABLED=false`를 붙이세요.
 
 ### 4. 연결 확인하기
 
